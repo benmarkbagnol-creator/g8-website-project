@@ -1,0 +1,275 @@
+w<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Motivation | Inspirational Quotes and Study Tips</title>
+<meta name="description" content="A fresh inspirational quote and study tip every day. Stay motivated, build a study streak, and browse tips for focus, memory and planning.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#b8501d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily Motivation | Inspirational Quotes and Study Tips">
+<meta property="og:description" content="A fresh inspirational quote and study tip every day for students.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Daily Motivation","description":"Daily inspirational quotes and study tips for students.","inLanguage":"en"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ef; --surface:#ffffff; --text:#2a2622; --muted:#6f665d; --line:#e8dfd1;
+  --accent:#b8501d; --accent-text:#ffffff; --soft:#fbe9dd;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#181512; --surface:#231f1b; --text:#f2ebe1; --muted:#a79d90; --line:#37312a;
+    --accent:#f08a54; --accent-text:#1a1410; --soft:#3a2a20; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181512; --surface:#231f1b; --text:#f2ebe1; --muted:#a79d90; --line:#37312a;
+  --accent:#f08a54; --accent-text:#1a1410; --soft:#3a2a20; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.brand{font-family:Fraunces,Georgia,serif;font-size:1.25rem}
+.date{color:var(--muted);font-size:.9rem}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 16px;transition:transform .1s}
+button:active{transform:scale(.97)}
+button.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px}
+.label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+.quote{font-family:Fraunces,Georgia,serif;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.3;margin:0 0 14px}
+.author{color:var(--muted);margin:0 0 22px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.tip{background:var(--soft);border-color:transparent;margin-top:18px}
+.tip h3{font-family:Fraunces,Georgia,serif;font-size:1.3rem;margin:0 0 6px;font-weight:500}
+.tip p.body{margin:0 0 18px}
+.streak{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+.streak b{font-size:1.4rem;color:var(--accent)}
+h2.sec{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.3rem;margin:38px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{padding:6px 14px;font-size:.88rem}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mini small{color:var(--accent);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.mini h4{margin:4px 0 4px;font-size:1rem}
+.mini p{margin:0;color:var(--muted);font-size:.9rem}
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:.85rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:0 0 10px 0;z-index:10}
+.skip:focus{left:0}
+main:focus{outline:none}
+@media (prefers-reduced-motion: reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand" role="heading" aria-level="1">☀️ Daily Motivation</div>
+      <div class="date" id="date"></div>
+    </div>
+    <button id="theme" aria-label="Toggle theme">Theme</button>
+  </header>
+
+  <main id="main" tabindex="-1">
+  <noscript><p class="card">Please turn on JavaScript to see today’s quote and study tips.</p></noscript>
+  <section class="card" aria-live="polite" aria-label="Quote of the day">
+    <p class="label">Quote of the day</p>
+    <p class="quote" id="qtext"></p>
+    <p class="author" id="qauthor"></p>
+    <div class="row">
+      <button class="primary" id="newq">Another quote</button>
+      <button id="copy">Copy</button>
+    </div>
+  </section>
+
+  <section class="card tip" aria-live="polite" aria-label="Study tip of the day">
+    <p class="label">Study tip of the day</p>
+    <h3 id="ttitle"></h3>
+    <p class="body" id="tbody"></p>
+    <button id="newt">Another tip</button>
+  </section>
+
+  <section class="card streak" aria-label="Study streak">
+    <div>Study streak: <b id="streak">0</b> <span id="days">days</span></div>
+    <button class="primary" id="done">I studied today ✓</button>
+  </section>
+
+  <h2 class="sec">Browse study tips</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filter study tips by category"></div>
+  <div class="grid" id="grid"></div>
+
+  </main>
+
+  <footer>A new quote and tip arrive every day. Small steps count.</footer>
+</div>
+
+<script>
+const QUOTES = [
+  ["The journey of a thousand miles begins with a single step.","Lao Tzu"],
+  ["It does not matter how slowly you go as long as you do not stop.","Confucius"],
+  ["You don’t have to be perfect today. You just have to begin.",""],
+  ["Every expert you admire once struggled with the basics.",""],
+  ["Progress is quiet. Keep showing up and let the results speak later.",""],
+  ["Discipline is choosing what you want most over what you want now.",""],
+  ["One focused hour beats three distracted ones.",""],
+  ["Mistakes are not the opposite of learning. They are the proof of it.",""],
+  ["Your future self is cheering for the work you do today.",""],
+  ["Start where you are. Use what you have. Do what you can.",""],
+  ["Hard things feel hard because your brain is growing. Stay with it.",""],
+  ["Small daily efforts quietly become big results.",""],
+  ["You are allowed to rest. You are not allowed to quit.",""],
+  ["Don’t wait to feel ready. Readiness follows action.",""],
+  ["The best time to study was yesterday. The second best time is now.",""],
+  ["Confidence is built one finished task at a time.",""],
+  ["Be patient with yourself. Growth looks slow right up until it doesn’t.",""],
+  ["Done is better than perfect, and started is better than done.",""],
+  ["Your only competition is who you were yesterday.",""],
+  ["Tired? Rest, then return. Don’t abandon the goal.",""],
+  ["A messy first draft beats a perfect plan that never begins.",""],
+  ["Learning is a muscle. Every rep, even a small one, makes you stronger.",""],
+  ["Focus on the next step, not the whole staircase.",""],
+  ["You’ve survived every hard day so far. Today is no different.",""],
+  ["Curiosity is the best study habit. Ask one more question.",""],
+  ["Turn ‘I can’t do this’ into ‘I can’t do this yet’.",""],
+  ["Good grades are built on boring, consistent habits.",""],
+  ["Don’t compare your chapter 1 to someone else’s chapter 20.",""],
+  ["Ten minutes of effort today is better than a promise of hours tomorrow.",""],
+  ["The work you avoid is usually the work that will grow you most.",""],
+  ["Believe in the person you are becoming, and keep studying for them.",""],
+  ["Failing a test doesn’t make you a failure. Quitting would.",""],
+  ["Dream big, plan small, and start today.",""],
+  ["Your effort is never wasted, even when the results are slow.",""],
+  ["Clear desk, clear mind, one task at a time.",""],
+  ["Today’s effort is tomorrow’s ease.",""]
+];
+const TIPS = [
+  ["Pomodoro","Focus","Study for 25 minutes, then take a 5-minute break. After four rounds, rest for 20 minutes."],
+  ["Active recall","Memory","Close your notes and write down everything you remember. Testing yourself beats rereading."],
+  ["Spaced repetition","Memory","Review material after 1 day, 3 days, 1 week, then 2 weeks. Spacing makes memories stick."],
+  ["Teach it simply","Understanding","Explain the topic out loud as if to a friend. Wherever you stumble is what to study next."],
+  ["Eat the frog","Planning","Do your hardest task first, while your energy is highest."],
+  ["Phone in another room","Focus","Even a silent phone on your desk pulls attention. Put it out of sight."],
+  ["Mix your subjects","Memory","Switching between topics in one session (interleaving) improves long-term learning."],
+  ["Plan tomorrow tonight","Planning","Write 3 priorities before bed so you can start right away in the morning."],
+  ["Sleep is studying","Wellbeing","Your brain consolidates what you learned during sleep. Don’t trade it for cramming."],
+  ["Practice problems","Understanding","Do problems instead of only reading solutions. Struggle first, then check."],
+  ["Make a mistake log","Understanding","Keep a list of errors and why they happened. Review it before exams."],
+  ["Move your body","Wellbeing","A 10-minute walk between sessions refreshes focus and mood."],
+  ["Set a tiny start","Focus","Tell yourself ‘just 5 minutes’. Starting is the hardest part, and momentum does the rest."],
+  ["Use a study playlist","Focus","Instrumental or lo-fi music can help you settle in. Lyrics often distract."],
+  ["Flashcards","Memory","Put a question on one side and the answer on the other. Shuffle them so you don’t memorize the order."],
+  ["Cornell notes","Understanding","Divide your page into notes, cues and a summary. Cover the notes and quiz yourself using the cues."],
+  ["Break big tasks down","Planning","Split a huge assignment into small steps you can finish in 30 minutes each. Tick them off as you go."],
+  ["Study in the same place","Focus","Pick a regular study spot. Your brain learns to switch into focus mode when you sit there."],
+  ["Drink water","Wellbeing","Even mild dehydration hurts concentration. Keep a bottle on your desk."],
+  ["Use mnemonics","Memory","Turn a list into a catchy phrase or acronym. Silly and vivid ones are easiest to remember."],
+  ["Draw a mind map","Understanding","Put the main topic in the center and branch out to related ideas. It shows how everything connects."],
+  ["Set a study goal","Planning","Decide what you will finish before you sit down, such as ‘solve 10 problems’. A clear goal beats ‘study for a while’."],
+  ["Study with a partner","Understanding","Quiz each other and explain tricky ideas. Different viewpoints fill gaps you didn’t know you had."],
+  ["Take real breaks","Wellbeing","Step away from screens, stretch or look out a window. Scrolling social media is not a rest."],
+  ["Review within 24 hours","Memory","Skim your notes the same day you learn something. It greatly reduces how much you forget."],
+  ["Do past papers","Understanding","Practice with old exams under timed conditions. You learn the format and spot weak topics early."],
+  ["Use a weekly planner","Planning","Map out deadlines, exams and study blocks for the week. Seeing it all stops last-minute panic."],
+  ["Start with a deep breath","Wellbeing","Before a hard session or exam, breathe in for 4 seconds and out for 6. It calms nerves and clears your head."],
+  ["Block distracting sites","Focus","Use a website blocker while studying. Removing the temptation is easier than resisting it."],
+  ["Read the question twice","Understanding","Underline key words before answering. Many lost marks come from misreading, not from not knowing."],
+  ["Reward yourself","Wellbeing","Promise yourself a small treat after finishing a study block. Rewards make good habits stick."]
+];
+const $ = id => document.getElementById(id);
+const today = new Date();
+const dayNum = Math.floor(new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime()/864e5);
+let qi = dayNum % QUOTES.length;
+let ti = dayNum % TIPS.length;
+
+$("date").textContent = today.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+
+function showQuote(){
+  const [t,a] = QUOTES[qi];
+  $("qtext").textContent = "“" + t + "”";
+  $("qauthor").textContent = a ? "— " + a : "";
+}
+function showTip(){
+  const [t,c,b] = TIPS[ti];
+  $("ttitle").textContent = t;
+  $("tbody").textContent = b;
+}
+$("newq").onclick = () => { qi = (qi + 1) % QUOTES.length; showQuote(); };
+$("newt").onclick = () => { ti = (ti + 1) % TIPS.length; showTip(); };
+$("copy").onclick = async () => {
+  const [t,a] = QUOTES[qi];
+  const txt = "“" + t + "”" + (a ? " — " + a : "");
+  try { await navigator.clipboard.writeText(txt); $("copy").textContent = "Copied!"; }
+  catch(e){ $("copy").textContent = "Press Ctrl+C"; }
+  setTimeout(()=>$("copy").textContent="Copy",1500);
+};
+
+
+const key = d => d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+let doneDays = [];
+try { doneDays = JSON.parse(localStorage.getItem("dm_days")||"[]"); } catch(e){ doneDays = []; }
+function streak(){
+  let n = 0, d = new Date(today);
+  if(!doneDays.includes(key(d))) d.setDate(d.getDate()-1);
+  while(doneDays.includes(key(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function renderStreak(){
+  const n = streak();
+  $("streak").textContent = n;
+  $("days").textContent = n === 1 ? "day" : "days";
+  const done = doneDays.includes(key(today));
+  $("done").textContent = done ? "Done for today ✓" : "I studied today ✓";
+  $("done").disabled = done;
+  $("done").style.opacity = done ? .6 : 1;
+}
+$("done").onclick = () => {
+  doneDays.push(key(today));
+  try { localStorage.setItem("dm_days", JSON.stringify(doneDays)); } catch(e){}
+  renderStreak();
+};
+
+
+const cats = ["All", ...new Set(TIPS.map(t=>t[1]))];
+let cat = "All";
+function renderGrid(){
+  $("chips").innerHTML = "";
+  cats.forEach(c=>{
+    const b = document.createElement("button");
+    b.className = "chip" + (c===cat ? " on" : "");
+    b.setAttribute("aria-pressed", c===cat ? "true" : "false");
+    b.textContent = c;
+    b.onclick = () => { cat = c; renderGrid(); $("chips").querySelector(".on").focus(); };
+    $("chips").appendChild(b);
+  });
+  $("grid").innerHTML = "";
+  TIPS.filter(t=>cat==="All"||t[1]===cat).forEach(t=>{
+    const d = document.createElement("div");
+    d.className = "mini";
+    const s = document.createElement("small"); s.textContent = t[1];
+    const h = document.createElement("h4"); h.textContent = t[0];
+    const p = document.createElement("p"); p.textContent = t[2];
+    d.append(s,h,p);
+    $("grid").appendChild(d);
+  });
+}
+
+
+$("theme").onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+};
+
+showQuote(); showTip(); renderStreak(); renderGrid();
+</script>
+</body>
+</html>
